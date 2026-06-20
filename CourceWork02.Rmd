@@ -1,0 +1,96 @@
+---
+title: "Coursework02"
+author: "028, 048, 029"
+date: "2025-12-17"
+output: html_document
+editor_options: 
+  markdown: 
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+#Loading required package
+library(dplyr)
+library(ggplot2)
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+```{r}
+#Loading the csv file.
+data <- read.csv(file.choose(), header = TRUE)
+
+```
+
+```{r}
+#removing missing values
+data <- na.omit(data)
+```
+
+```{r}
+#Convert categorical variables to factors
+data$gender <- as.factor(data$gender)
+data$internet_access <- as.factor(data$internet_access)
+```
+
+```{r}
+#Create stress level proxy using attendance percentage
+data$stress_level <- cut(
+data$attendance_percentage,
+breaks = c(0, 60, 80, 100),
+labels = c("High Stress", "Medium Stress", "Low Stress")
+)
+```
+
+**ANOVA T-test**
+
+Attendance (Stress Proxy) vs Academic Performance This test checks
+whether students with different attendance-based stress levels have
+significantly different academic performance.
+
+```{r}
+#Perform one-way ANOVA
+anova_test <- aov(overall_score ~ stress_level, data = data)
+summary(anova_test)
+
+```
+
+**Conclusion** **:** Students with varying attendance-based stress
+levels differ statistically significantly in their overall academic
+performance, according to the ANOVA test . The null hypothesis is
+rejected because the p-value is less than 0.05. This indicates that
+students' overall scores are significantly impacted by their
+attendance-related stress level, and at least one stress group performs
+differently academically than the others.
+
+**One sample t-Test**
+
+For overall score Check whether the average overall score is different
+from 75.
+
+```{r}
+#one-sample t - test
+t_test_one <- t.test(data$overall_score, mu = 75)
+t_test_one
+```
+
+**conclusion:** shows that the average overall score (mean = 64.03) is
+significantly different from the hypothesized value of 75 (t = −8.003, p
+\< 0.05). Because the p-value is very small, we reject the null
+hypothesis. This means that students’ average overall score is
+significantly lower than 75.
+
+**Chi-Square Test**
+
+To check whether gender is associated with parent education
+
+```{r}
+#create a contingency table
+chi_square_results = chisq.test(data$gender, data$parent_education)
+chi_square_results
+```
+
+**conclusion:** The chi-square test shows no significant association
+between gender and parent education level (χ² = 2.82, p = 0.985). Since
+the p-value is much greater than 0.05, we fail to reject the null
+hypothesis. This means that gender and parent education are independent,
+and parent education does not differ by student gender in this dataset.

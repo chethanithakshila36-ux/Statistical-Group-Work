@@ -1,0 +1,195 @@
+---
+title: "CW01"
+author: "028, 048, 29"
+date: "2025-12-17"
+output: html_document
+---
+
+```{r}
+library(dplyr)
+library(ggplot2)
+```
+
+```{r}
+data = read.csv(file.choose(),header = TRUE)
+View(data)
+str(data)
+```
+
+```{r}
+attach(data)
+```
+
+#Checking missing values in entire code
+
+```{r}
+sum(is.na(data))
+```
+
+#Checking missing values in each column
+
+```{r}
+colSums(is.na(data))
+```
+
+#convert numeric into factors
+
+```{r}
+data$gender <-as.factor(data$gender)
+data$school_type <- as.factor(data$school_type)
+data$internet_access = as.factor(data$internet_access)
+data$extra_activities <- as.factor(data$extra_activities)
+data$study_method <- as.factor(data$study_method)
+data$final_grade <- as.factor(data$final_grade)
+
+
+```
+
+#checking the change
+
+```{r}
+str(data)
+```
+
+#DATA VISUALIZATION 
+#Bar Charts
+
+```{r}
+plot(data$gender,col = rainbow(5),main = "Bar Chart Of Gebder")
+abline(h=0)
+```
+
+```{r}
+plot(data$school_type,col = rainbow(5),main = "Bar Chart Of School Type")
+abline(h=0)
+```
+
+#Pie Charts
+
+```{r}
+gender.freq <- table(data$gender) 
+pie(gender.freq,col = rainbow(5),main = "Pie Charts Of Gender")
+```
+
+```{r}
+school_type.freq<-table(data$school_type)
+pie(school_type.freq,col = rainbow(5),main = "Pie Charts of School Type")
+```
+
+
+
+```{r}
+#Histrograms
+hist(data$age,col = "orange",main = "Histrograms of Age", xlab = "Age")
+abline(h=0)
+```
+
+
+
+```{r}
+#Bar Plot
+barplot(table(data$gender),
+        main = "Bar Plot Of Gender",
+        xlab = "Gender",
+        ylab = "Frequency",
+        col = "orange")
+```
+
+
+
+```{r}
+# Scatter Plot
+plot(data$student_id, data$age,
+     main = "Scatter Plot Of Stuedent_ID vs Age",
+     xlab = "Stu_ID",
+     ylab = "Age",
+     pch = 19,
+     col= "red")
+```
+
+#Boxplot
+
+```{r}
+ #Boxplot:for One Numerical Variable
+boxplot(data$age,
+        main = "Boxplot of Age",
+        ylab = "Age",
+        col = "lightgreen")
+```
+
+
+
+```{r}
+#Boxplot: Numerical vs Categorical
+boxplot(age ~ gender,
+        data = data,
+        main = "Boxplot of age by Gender",
+        xlab = "Gender",
+        ylab = "Age",
+        col = c("pink", "lightblue"))
+```
+
+
+
+```{r}
+#summary of all variables
+summary(data)
+```
+
+
+
+```{r}
+#Detailed summary for key numerical variables
+cat("---Summary of Age---\n")
+```
+
+```{r}
+summary(data$age)
+```
+
+```{r}
+cat("\nStandard Deviation:",sd(data$age),"\n\n")
+```
+
+```{r}
+cat("---Summary of study hours---\n")
+```
+
+
+
+```{r}
+#Summary of study hours
+summary(data$study_hours)
+```
+
+```{r}
+cat("\nStandard DEviation:",sd(data$study_hours),"\n\n")
+```
+
+
+```{r}
+# Frequency tables for key categorical variables
+cat("--- Frequency Table gender ---\n")
+```
+
+```{r}
+table(data$gender)
+```
+
+```{r}
+cat("--- Frequency Table for School Type ---\n")
+```
+
+```{r}
+table(data$school_type)
+```
+
+```{r}
+cat("\n--- Cross-Tabulation: Gender vs. School Type ---\n")
+```
+
+```{r}
+table(data$gender, data$school_type)
+```
+
+Conclusion: This exploratory data analysis involved the use of descriptive statistics. The data was cleaned, and data types were allocated to each variable. The data summary tools such as histograms, bar plots, box plots, and scatter plots were employed. This data analysis has been useful in gaining insights into the nature of the students as well as their performance. This data analysis forms a good foundation for undertaking more data analysis.
